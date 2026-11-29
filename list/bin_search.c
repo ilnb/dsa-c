@@ -11,13 +11,13 @@ node *push_sorted(node *, int);
 void free_list(node **);
 
 int main() {
-  [[gnu::cleanup(free_list)]] node *head = NULL;
+  [[gnu::cleanup(free_list)]] node *head = nullptr;
   for (int i = 0; i < 9; i++)
     head = push_sorted(head, i);
   printf("What do you wanna search for? ");
   int n;
   scanf("%d", &n);
-  node *f = bin_search(head, NULL, n);
+  node *f = bin_search(head, nullptr, n);
   f ? printf("Node found.\n") : printf("Node not found.\n");
   return 0;
 }
@@ -43,7 +43,7 @@ node *push_sorted(node *head, int val) {
 
 node *bin_search(node *head, node *end, int val) {
   if (!head)
-    return NULL;
+    return nullptr;
   else if (head->val == val)
     return head;
   else if (head != end) {
@@ -62,7 +62,7 @@ node *bin_search(node *head, node *end, int val) {
     else
       return bin_search(head, slow, val);
   }
-  return NULL;
+  return nullptr;
 }
 
 void free_list(node **ptr) {
@@ -73,5 +73,5 @@ void free_list(node **ptr) {
     node *t = first;
     first = first->next;
   }
-  *ptr = 0;
+  *ptr = nullptr;
 }

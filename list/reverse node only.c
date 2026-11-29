@@ -1,5 +1,3 @@
-#include <stdio.h>
-
 typedef struct node {
   struct node *next;
   int val;
@@ -7,7 +5,7 @@ typedef struct node {
 
 node *reverse(node *head) {
   node *prev, *curr, *next;
-  prev = NULL;
+  prev = nullptr;
   curr = head;
   next = head->next;
   while (next) {

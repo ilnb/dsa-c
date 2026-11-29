@@ -12,7 +12,7 @@ void print_list(node *);
 void free_list(node **ptr);
 
 int main() {
-  [[gnu::cleanup(free_list)]] node *head = push_sorted(0, 0);
+  [[gnu::cleanup(free_list)]] node *head = push_sorted(nullptr, 0);
   for (int i = 1; i < 11; i++)
     push_sorted(head, i);
   print_list(head);
@@ -25,7 +25,7 @@ void ins_sort(node **ptr) {
   node *head = *ptr;
   if (!head)
     return;
-  node *sorted = NULL;
+  node *sorted = nullptr;
   node *curr = head;
   while (curr) {
     node *next = curr->next;
@@ -41,7 +41,6 @@ void ins_sort(node **ptr) {
     }
     curr = next;
   }
-  return;
 }
 
 node *push_sorted(node *head, int val) {
@@ -75,5 +74,5 @@ void free_list(node **ptr) {
     node *t = first;
     first = first->next;
   }
-  *ptr = 0;
+  *ptr = nullptr;
 }

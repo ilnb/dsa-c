@@ -15,7 +15,7 @@ int list_len(dbnode *);
 void free_list(dbnode **);
 
 int main() {
-  [[gnu::cleanup(free_list)]] dbnode *head = 0;
+  [[gnu::cleanup(free_list)]] dbnode *head = nullptr;
   int opt = 0;
   do {
     menu();
@@ -72,7 +72,7 @@ dbnode *push_sorted(dbnode *head, int val) {
   q->val = val;
   if (!head || val < head->val) {
     q->next = head;
-    q->prev = NULL;
+    q->prev = nullptr;
     if (head)
       head->prev = q;
     return q;
@@ -146,5 +146,5 @@ void free_list(dbnode **head) {
     first = first->next;
     free(p);
   }
-  *head = NULL;
+  *head = nullptr;
 }

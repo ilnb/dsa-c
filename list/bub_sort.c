@@ -3,7 +3,7 @@
 node *bub_sort(node *);
 
 int main() {
-  [[gnu::cleanup(free_list)]] node *head = push_front(0, 2);
+  [[gnu::cleanup(free_list)]] node *head = push_front(nullptr, 2);
   head = push_front(head, 1);
   head = push_front(head, 5);
   head = push_front(head, 3);

@@ -17,7 +17,7 @@ int min_val_bst(bst *);
 int inorder(bst *);
 
 int main() {
-  bst *root = NULL;
+  bst *root = nullptr;
   int opt = 0;
   do {
     menu();
@@ -105,7 +105,7 @@ bst *push_node(bst *root, int val) {
 bst *pop_node(bst *root, int val) {
   if (!root)
     return root;
-  bst *q = NULL, *p = root;
+  bst *q = nullptr, *p = root;
   while (p && val != p->val) {
     if (val < p->val) {
       q = p;
@@ -122,9 +122,9 @@ bst *pop_node(bst *root, int val) {
   if (!p->left && !p->right) {
     if (!q) {
       free(p);
-      return NULL;
+      return nullptr;
     }
-    p == q->left ? (q->left = NULL) : (q->right = NULL);
+    p == q->left ? (q->left = nullptr) : (q->right = nullptr);
     free(p);
     return root;
   }
@@ -150,7 +150,7 @@ bst *pop_node(bst *root, int val) {
 
 bst *search(bst *root, int val) {
   if (!root)
-    return NULL;
+    return nullptr;
   if (val == root->val)
     return root;
   else if (val > root->val)
@@ -161,11 +161,11 @@ bst *search(bst *root, int val) {
 
 bst *free_bst(bst *root) {
   if (!root)
-    return NULL;
+    return nullptr;
   free_bst(root->left);
   free_bst(root->right);
   free(root);
-  return NULL;
+  return nullptr;
 }
 
 int inorder(bst *root) {

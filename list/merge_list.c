@@ -3,8 +3,8 @@
 void merge(node *, node *, hnode *);
 
 int main() {
-  node *head1 = sorted_push(0, 1);
-  node *head2 = sorted_push(0, 0);
+  node *head1 = sorted_push(nullptr, 1);
+  node *head2 = sorted_push(nullptr, 0);
   for (int i = 3; i <= 10; i += 2) {
     sorted_push(head1, i);
     sorted_push(head2, i - 1);
@@ -17,7 +17,7 @@ int main() {
   print_list(head1);
   printf("The second linked list: ");
   print_list(head2);
-  [[gnu::cleanup(free_hlist)]] hnode h = {0};
+  [[gnu::cleanup(free_hlist)]] hnode h = {};
   printf("Merged list: ");
   merge(head1, head2, &h);
   print_list(h.start);

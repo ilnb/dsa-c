@@ -95,7 +95,7 @@ int mirror_bst(bst *root1, bst *root2) {
 
 bst *copy_bst(bst *root) {
   if (!root)
-    return NULL;
+    return nullptr;
   bst *new = malloc(sizeof(bst));
   new->val = root->val;
   new->left = copy_bst(root->left);

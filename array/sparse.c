@@ -45,7 +45,7 @@ sparse *mk_sp(int **mat, int row, int col) {
         count++;
   if (!count) {
     printf("No non-zero data found.\n");
-    return NULL;
+    return nullptr;
   }
   sparse *sm = ARR(sparse, count + 1);
   sm[0] = (sparse){row, col, count};
@@ -75,7 +75,7 @@ void print_sp(sparse *sm) {
 sparse *add_sp(sparse *a, sparse *b) {
   if (a[0].row != b[0].row || a[0].col != b[0].col) {
     printf("The dimensions of the two are different.\n");
-    return NULL;
+    return nullptr;
   }
   int count = 0, i = 1, j = 1;
   while (i <= a[0].val && j <= b[0].val) {
@@ -135,10 +135,6 @@ sparse *trans_sp(sparse *a) {
   for (int i = 1; i <= n; i++)
     count[a[i].col - min]++;
   [[gnu::cleanup(free_arr)]] int *t = ARR(int, countn);
-  [[gnu::cleanup(free_arr)]] int *count = ARR(int, countn);
-  for (int i = 1; i <= n; i++)
-    count[a[i].col - min]++;
-  [[gnu::cleanup(free_arr)]] int *t = ARR(int, countn);
   t[0] = 1;
   for (int i = 1; i < countn; i++)
     t[i] = t[i - 1] + count[i - 1];
@@ -152,7 +148,7 @@ sparse *trans_sp(sparse *a) {
 sparse *mul_sp(sparse *a, sparse *b) {
   if (a[0].col != b[0].row) {
     printf("The dimensions are not compatible.\n");
-    return NULL;
+    return nullptr;
   }
   sparse *mul;
   // TODO: implement multiplication

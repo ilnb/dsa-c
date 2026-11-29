@@ -13,7 +13,7 @@ typedef struct node {
 
 // insert val in a sorted list
 static inline node *sorted_push(node *head, int val) {
-  node *p = (node *)malloc(sizeof *p);
+  node *p = malloc(sizeof *p);
   if (!p)
     return head;
   p->val = val;
@@ -44,7 +44,7 @@ static inline node *sorted_pop(node *head, int val) {
 
 // insert val at the head of list
 static inline node *push_front(node *head, int val) {
-  node *p = (node *)malloc(sizeof *p);
+  node *p = malloc(sizeof *p);
   if (!p)
     return head;
   p->val = val;
@@ -54,11 +54,11 @@ static inline node *push_front(node *head, int val) {
 
 // insert val at the end of list
 static inline node *push_back(node *head, int val) {
-  node *p = (node *)malloc(sizeof *p);
+  node *p = malloc(sizeof *p);
   if (!p)
     return head;
   p->val = val;
-  p->next = NULL;
+  p->next = nullptr;
   if (!head)
     return p;
   node *q = head;
@@ -84,14 +84,14 @@ static inline node *pop_node(node *head, int val) {
 // deep copy list
 static inline node *clone(node *head) {
   if (!head)
-    return NULL;
-  node *n = (node *)malloc(sizeof *n);
+    return nullptr;
+  node *n = malloc(sizeof *n);
   n->val = head->val;
-  n->next = NULL;
+  n->next = nullptr;
   node *e = n;
   head = head->next;
   while (head) {
-    node *t = (node *)malloc(sizeof *t);
+    node *t = malloc(sizeof *t);
     t->val = head->val;
     e = e->next = t;
     head = head->next;
@@ -123,12 +123,11 @@ static inline void free_list(node **ptr) {
     node *t = first;
     first = first->next;
   }
-  *ptr = 0;
+  *ptr = nullptr;
 }
 
 // frees mutliple lists
-#define var_free_list(...)                                                                         \
-  _var_free_list((node **[]){__VA_ARGS__}, sizeof((node **[]){__VA_ARGS__}) / sizeof(node **))
+#define var_free_list(...) _var_free_list((node **[]){__VA_ARGS__}, sizeof((node **[]){__VA_ARGS__}) / sizeof(node **))
 
 static inline void _var_free_list(node **lists[], size_t count) {
   for (size_t i = 0; i < count; i++)
@@ -142,7 +141,7 @@ typedef struct {
 
 // insert at the start of headnode list
 static inline void h_push_front(hnode *h, int val) {
-  node *q = (node *)malloc(sizeof *q);
+  node *q = malloc(sizeof *q);
   if (!q)
     return;
   q->val = val;
@@ -155,11 +154,11 @@ static inline void h_push_front(hnode *h, int val) {
 
 // insert at the end of headnode list
 static inline void h_push_back(hnode *h, int val) {
-  node *q = (node *)malloc(sizeof *q);
+  node *q = malloc(sizeof *q);
   if (!q)
     return;
   q->val = val;
-  q->next = NULL;
+  q->next = nullptr;
   if (!h->end)
     h->start = q;
   else
@@ -177,7 +176,7 @@ static inline void h_del_node(hnode *h, int val) {
     h->start = t->next;
     free(t);
     if (!h->start)
-      h->end = NULL;
+      h->end = nullptr;
     h->len--;
     return;
   }
@@ -209,8 +208,7 @@ static inline void free_hlist(hnode *h) {
 }
 
 // frees mutliple headnode lists
-#define var_free_hlist(...)                                                                        \
-  _var_free_hlist((hnode **[]){__VA_ARGS__}, sizeof(hnode * *[]){__VA_ARGS__}) / sizeof(hnode **)
+#define var_free_hlist(...) _var_free_hlist((hnode **[]){__VA_ARGS__}, sizeof (hnode * *[]){__VA_ARGS__}) / sizeof(hnode **)
 
 static inline void _var_free_hlist(hnode **lists[], size_t count) {
   for (size_t i = 0; i < count; i++)
@@ -224,11 +222,11 @@ typedef struct {
 
 // enqueues val to the queue
 static inline void enqueue(queue *q, int val) {
-  node *t = (node *)malloc(sizeof *t);
+  node *t = malloc(sizeof *t);
   if (!t)
     return;
   t->val = val;
-  t->next = NULL;
+  t->next = nullptr;
   if (!q->rear)
     q->front = t;
   else
@@ -245,7 +243,7 @@ static inline int dequeue(queue *q) {
   int n = t->val;
   q->front = t->next;
   if (!q->front)
-    q->rear = 0;
+    q->rear = nullptr;
   free(t);
   q->len--;
   return n;
@@ -276,8 +274,7 @@ static inline void free_queue(queue *q) {
 }
 
 // frees mutliple queues
-#define var_free_queue(...)                                                                        \
-  _var_free_queue((queue *[]){__VA_ARGS__}, sizeof(queue *[]){__VA_ARGS__}) / sizeof(queue *)
+#define var_free_queue(...) _var_free_queue((queue *[]){__VA_ARGS__}, sizeof (queue *[]){__VA_ARGS__}) / sizeof(queue *)
 
 static inline void _var_free_queue(queue *queues[], size_t count) {
   for (size_t i = 0; i < count; ++i)
@@ -333,12 +330,11 @@ static inline void free_stack(stack **ptr) {
     stack *t = first;
     first = first->next;
   }
-  *ptr = 0;
+  *ptr = nullptr;
 }
 
 // frees mutliple stacks
-#define var_free_stack(...)                                                                        \
-  _var_free_stack((stack **[]){__VA_ARGS__}, sizeof(stack * *[]){__VA_ARGS__}) / sizeof(stack **)
+#define var_free_stack(...) _var_free_stack((stack **[]){__VA_ARGS__}, sizeof (stack * *[]){__VA_ARGS__}) / sizeof(stack **)
 
 static inline void _var_free_stack(stack **stacks[], size_t count) {
   for (size_t i = 0; i < count; ++i)

@@ -42,7 +42,7 @@ static inline void free_mat(void *mat) {
   void ***ptr = mat;
   free(**ptr);
   free(*ptr);
-  *ptr = NULL;
+  *ptr = nullptr;
 }
 
 // free a matrix with r rows
@@ -53,7 +53,7 @@ static inline void free_mat_r(void *mat, size_t r) {
     free(row);
   }
   free(*ptr);
-  *ptr = NULL;
+  *ptr = nullptr;
 }
 
 // print an array of n integers

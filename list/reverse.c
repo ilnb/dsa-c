@@ -3,7 +3,7 @@
 void reverse(hnode *);
 
 int main() {
-  [[gnu::cleanup(free_hlist)]] hnode h = {0};
+  [[gnu::cleanup(free_hlist)]] hnode h = {};
   for (int i = 0; i < 5; i++)
     h_push_back(&h, i + 1);
   printf("List right now: ");
@@ -18,7 +18,7 @@ int main() {
 
 void reverse(hnode *h) {
   node *prev, *curr, *next;
-  prev = NULL;
+  prev = nullptr;
   curr = h->start;
   next = h->start->next;
   h->end = h->start;

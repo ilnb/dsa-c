@@ -66,7 +66,7 @@ void enqueue(queue *q, int x) {
   if (!t)
     return;
   t->index = x;
-  t->next = NULL;
+  t->next = nullptr;
   if (!q->rear)
     q->front = t;
   else
@@ -82,7 +82,7 @@ int dequeue(queue *q) {
   int n = t->index;
   q->front = t->next;
   if (!q->front)
-    q->rear = 0;
+    q->rear = nullptr;
   free(t);
   q->count--;
   return n;
@@ -90,7 +90,7 @@ int dequeue(queue *q) {
 
 void bfs(graph g) {
   cl(clean_one) int *vis = calloc(g.vcount, sizeof(int));
-  queue q = {0};
+  queue q = {};
   enqueue(&q, 0);
   vis[0] = 1;
   while (q.count) {
@@ -110,10 +110,10 @@ void bfs(graph g) {
 void free_graph(graph *g) {
   for (int i = 0; i < g->vcount; i++) {
     free(g->vert[i].neigh);
-    g->vert[i].neigh = NULL;
+    g->vert[i].neigh = nullptr;
     g->vert[i].ncount = 0;
   }
   free(g->vert);
-  g->vert = NULL;
+  g->vert = nullptr;
   g->vcount = 0;
 }

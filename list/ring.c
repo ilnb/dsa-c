@@ -13,7 +13,7 @@ void print_ring(node *);
 void free_ring(node **);
 
 int main() {
-  [[gnu::cleanup(free_ring)]] node *ring = 0;
+  [[gnu::cleanup(free_ring)]] node *ring = nullptr;
   int opt;
   do {
     menu();
@@ -95,7 +95,7 @@ node *pop_sorted(node *ring, int val) {
     node *t = ring;
     if (ring->next == ring) {
       free(t);
-      return NULL;
+      return nullptr;
     } else {
       node *end = ring;
       while (end->next != ring)

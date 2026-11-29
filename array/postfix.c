@@ -176,7 +176,7 @@ int compute(int a, int b, char c) {
   case '*':
     return a * b;
   case '/':
-    return (b) ? a / b : 0;
+    return b ? a / b : 0;
   case '%':
     return a % b;
   default:

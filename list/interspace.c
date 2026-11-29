@@ -7,8 +7,8 @@ node *new_node(int);
 node *new_end(node *, int);
 
 int main() {
-  node *head1 = sorted_push(0, 1);
-  node *head2 = sorted_push(0, 0);
+  node *head1 = sorted_push(nullptr, 1);
+  node *head2 = sorted_push(nullptr, 0);
   for (int i = 3; i <= 10; i += 2) {
     sorted_push(head1, i);
     sorted_push(head2, i - 1);
@@ -31,7 +31,7 @@ int main() {
 node *new_node(int val) {
   node *p = malloc(sizeof *p);
   if (!p)
-    return NULL;
+    return nullptr;
   *p = (node){.val = val};
   return p;
 }
@@ -46,7 +46,7 @@ node *new_end(node *end, int val) {
 
 node *interspace(node *head1, node *head2) {
   if (!head1 && !head2)
-    return NULL;
+    return nullptr;
   else if (!head1 || !head2)
     return clone(head1 ? head1 : head2);
   node *merged = new_node(head1->val);

@@ -1,12 +1,9 @@
 #include "node.h"
 
-void menu() {
-  printf("1. Insert\n2. Delete\n3. Display\n4. Free list\n5. Exit\n");
-  return;
-}
+void menu() { printf("1. Insert\n2. Delete\n3. Display\n4. Free list\n5. Exit\n"); }
 
 int main() {
-  [[gnu::cleanup(free_list)]] node *head = NULL;
+  [[gnu::cleanup(free_list)]] node *head = nullptr;
   int opt;
   do {
     menu();

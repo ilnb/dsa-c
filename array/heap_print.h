@@ -9,7 +9,7 @@ int is_keyline(int l) {
   if (!l)
     return 1;
   int v = l + 1;
-  return (v % 3 == 0) && (is_pow2(v / 3));
+  return (v % 3 == 0) && is_pow2(v / 3);
 }
 
 void print_heap(int *arr, size_t n, const char *fmt) {

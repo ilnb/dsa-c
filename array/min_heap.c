@@ -1,4 +1,4 @@
-#include "heap_print.c"
+#include "heap_print.h"
 #include <stdlib.h>
 #define MAX 30
 

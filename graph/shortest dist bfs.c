@@ -23,7 +23,7 @@ void enqueue(queue *q, int x) {
   if (!t)
     return;
   t->index = x;
-  t->next = NULL;
+  t->next = nullptr;
   if (!q->rear)
     q->front = t;
   else
@@ -39,7 +39,7 @@ int dequeue(queue *q) {
   int n = t->index;
   q->front = t->next;
   if (!q->front)
-    q->rear = 0;
+    q->rear = nullptr;
   free(t);
   q->count--;
   return n;
@@ -48,7 +48,7 @@ int dequeue(queue *q) {
 void bfs(graph g, int s) {
   cl(clean_one) int *vis = calloc(g.vcount, sizeof(int));
   cl(clean_one) int *d = malloc(g.vcount * sizeof(int));
-  queue q = {0};
+  queue q = {};
   memset(d, -1, g.vcount * sizeof(int));
   d[s] = 0;
   enqueue(&q, s);

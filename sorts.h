@@ -4,11 +4,13 @@
 #include "arr.h"
 #include <string.h>
 
-static inline void swap(int *a, int *b) {
-  int t = *a;
-  *a = *b;
-  *b = t;
-}
+#define swap(a, b)                                                                                                                                                                 \
+  do {                                                                                                                                                                             \
+    static_assert(_Generic((a), typeof_unqual((b)): 1, default: 0), "swap needs arguments of the same type.");                                                                     \
+    auto _swap_tmp = a;                                                                                                                                                            \
+    a = b;                                                                                                                                                                         \
+    b = _swap_tmp;                                                                                                                                                                 \
+  } while (0)
 
 static inline void ins_sort(int *arr, int n) {
   for (int i = 1; i < n; i++) {
@@ -25,7 +27,7 @@ static inline void bub_sort(int *arr, int n) {
   for (int j = n - 1; j > 0; j--)
     for (int i = 0; i < j; i++)
       if (arr[i + 1] < arr[i])
-        swap(arr + i, arr + i + 1);
+        swap(arr[i], arr[i + 1]);
 }
 
 static inline void sel_sort(int *arr, int n) {
@@ -34,7 +36,7 @@ static inline void sel_sort(int *arr, int n) {
     for (int j = i + 1; j < n; j++)
       if (arr[min] > arr[j])
         min = j;
-    swap(arr + min, arr + i);
+    swap(arr[min], arr[i]);
   }
 }
 
@@ -99,12 +101,12 @@ static inline void merge_sort(int *arr, int n) {
 static inline int median3(int *arr, int l, int h) {
   int m = l + (h - l) / 2;
   if (arr[l] > arr[m])
-    swap(arr + l, arr + m);
+    swap(arr[l], arr[m]);
   if (arr[l] > arr[h])
-    swap(arr + l, arr + h);
+    swap(arr[l], arr[h]);
   if (arr[m] > arr[h])
-    swap(arr + m, arr + h);
-  swap(arr + l, arr + m);
+    swap(arr[m], arr[h]);
+  swap(arr[l], arr[m]);
   return l;
 }
 
@@ -120,7 +122,7 @@ static inline int hoare(int *arr, int l, int h) {
     } while (arr[j] > pivot);
     if (i >= j)
       break;
-    swap(arr + i, arr + j);
+    swap(arr[i], arr[j]);
   }
   return j;
 }
@@ -150,7 +152,7 @@ static inline void max_heapify(int *arr, int n, int i) {
       p = r;
     if (p == i)
       break;
-    swap(arr + i, arr + p);
+    swap(arr[i], arr[p]);
     i = p;
   }
 }
@@ -159,8 +161,8 @@ static inline void heap_sort(int *arr, int n) {
   int i = n / 2 - 1;
   while (i >= 0)
     max_heapify(arr, n, i--);
-  while (n) {
-    swap(arr, arr + --n);
+  while (n--) {
+    swap(arr[0], arr[n]);
     max_heapify(arr, n, 0);
   }
 }

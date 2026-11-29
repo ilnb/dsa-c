@@ -14,7 +14,7 @@ void print_ring(dbnode *);
 void free_ring(dbnode **);
 
 int main() {
-  [[gnu::cleanup(free_ring)]] dbnode *ring = 0;
+  [[gnu::cleanup(free_ring)]] dbnode *ring = nullptr;
   int opt;
   do {
     menu();
@@ -98,7 +98,7 @@ dbnode *pop_sorted(dbnode *ring, int val) {
     dbnode *t = ring;
     if (ring->next == ring) {
       free(t);
-      return NULL;
+      return nullptr;
     }
     dbnode *end = ring;
     while (end->next != ring)
@@ -132,5 +132,5 @@ void free_ring(dbnode **ptr) {
     p = p->next;
     free(t);
   } while (p != first);
-  *ptr = NULL;
+  *ptr = nullptr;
 }

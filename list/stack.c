@@ -3,7 +3,7 @@
 void menu();
 
 int main() {
-  [[gnu::cleanup(free_stack)]] stack *top = NULL;
+  [[gnu::cleanup(free_stack)]] stack *top = nullptr;
   int opt;
   do {
     menu();

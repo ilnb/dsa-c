@@ -6,12 +6,12 @@
 
 static inline void clean_one(void *ptr) {
   free(*(void **)ptr);
-  *(void **)ptr = 0;
+  *(void **)ptr = nullptr;
 }
 
 static inline void clean_file(FILE **ptr) {
   free(*ptr);
-  *ptr = 0;
+  *ptr = nullptr;
 }
 
 #define cl(fn) [[gnu::cleanup(fn)]]

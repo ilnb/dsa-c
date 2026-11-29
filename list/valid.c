@@ -2,8 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define match_brac(c1, c2)                                                                         \
-  ((c1 == '[' && c2 == ']') || (c1 == '{' && c2 == '}') || (c1 == '(' && c2 == ')'))
+#define match_brac(c1, c2) ((c1 == '[' && c2 == ']') || (c1 == '{' && c2 == '}') || (c1 == '(' && c2 == ')'))
 
 typedef struct stack {
   struct stack *next;
@@ -44,7 +43,7 @@ char pop(stack **s) {
 }
 
 int valid_check(char *str) {
-  stack *s = NULL;
+  stack *s = nullptr;
   for (int i = 0; i < strlen(str); i++) {
     if (str[i] == '(' || str[i] == '{' || str[i] == '[')
       push(&s, str[i]);

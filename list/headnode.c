@@ -3,7 +3,7 @@
 void menu();
 
 int main() {
-  [[gnu::cleanup(free_hlist)]] hnode h = {0};
+  [[gnu::cleanup(free_hlist)]] hnode h = {};
   int opt;
   do {
     menu();

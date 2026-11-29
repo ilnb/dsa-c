@@ -3,7 +3,7 @@
 void menu();
 
 int main() {
-  [[gnu::cleanup(free_queue)]] queue q = {0};
+  [[gnu::cleanup(free_queue)]] queue q = {};
   int opt;
   do {
     menu();
